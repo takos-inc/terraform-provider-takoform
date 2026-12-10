@@ -7,23 +7,26 @@ description: |-
 
 # takoform Provider
 
-The `takoform` provider (`takos-inc/takoform`) is a protocol-pure generic **Takoform v1** (`takoform.com/v1`) provider for OpenTofu and Terraform (Plugin Protocol v6).
+The `takoform` provider (`takos-inc/takoform`, latest `v1.0.1` on
+[Terraform Registry](https://registry.terraform.io/providers/takos-inc/takoform/latest)
+and [OpenTofu Registry](https://search.opentofu.org/provider/takos-inc/takoform/latest))
+is a generic **Takoform v1** (`takoform.com/v1`) provider for OpenTofu and Terraform (Plugin Protocol v6).
 
 Use `takos-inc/takoform` to:
 
-- Manage **any** Takoform v1 Resource by exact Form HTTPS URL via [`takoform_resource`](resources/resource.md), including third-party or custom publisher Forms that do not have a dedicated typed provider.
+- Manage any Takoform v1 Resource by exact Form HTTPS URL via [`takoform_resource`](resources/resource.md), including third-party or custom Forms without a dedicated typed provider.
 - Inspect Host capabilities and supported Forms via [`data.takoform_host`](data-sources/host.md).
 - Query Settlement Offerings and tariff metadata via [`data.takoform_offering`](data-sources/offering.md).
 - Read existing Takoform Resources by UID or by `form` + `name` via [`data.takoform_resource`](data-sources/resource.md).
-- Compose cleanly with typed Takoform Form providers (such as `takos-inc/edge`) and non-Takoform providers (such as Cloudflare or AWS) in a single HCL dependency graph.
+- Compose with typed Takoform Form providers (such as `takos-inc/edge`) and non-Takoform providers (such as Cloudflare or AWS) in one HCL graph.
 
--> **OpenTofu / Terraform Version Requirement**: OpenTofu `>= 1.11.0` or Terraform `>= 1.11.0` is required to use the Write-Only `private_inputs_wo` attribute.
+-> **OpenTofu / Terraform Version Requirement**: OpenTofu `>= 1.11.0` or Terraform `>= 1.11.0` is required for Write-Only `private_inputs_wo`.
 
 ## Example Usage
 
 ### Single Host via Unified `TAKOFORM_*` Environment Variables
 
-All providers built with `takos-inc/takoform-provider-sdk-go` share the `TAKOFORM_*` environment variables, so `provider "takoform" {}` and typed providers like `provider "edge" {}` can share one Host configuration without duplication:
+All providers built on `takos-inc/takoform-provider-sdk-go` share `TAKOFORM_*` environment variables, so `provider "takoform" {}` and `provider "edge" {}` share one Host configuration:
 
 ```hcl
 terraform {
@@ -32,7 +35,7 @@ terraform {
   required_providers {
     takoform = {
       source  = "takos-inc/takoform"
-      version = "~> 1.0"
+      version = ">= 1.0.1, < 2.0"
     }
   }
 }
